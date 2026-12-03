@@ -232,8 +232,7 @@ export default function SiteHeader({
                 <Link
                   href="/team"
                   aria-current={isTeamRoute ? "page" : undefined}
-                  className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
-                    isTeamRoute
+                 className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative md:translate-x-4 inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
                       ? "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
                       : ""
                   }`}
