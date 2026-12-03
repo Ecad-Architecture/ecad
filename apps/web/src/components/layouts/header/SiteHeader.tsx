@@ -214,9 +214,9 @@ export default function SiteHeader({
     href="/publications"
     aria-current={isPublicationsRoute ? "page" : undefined}
     className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
-      isPublicationsRoute
-        ? "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
-        : ""
+    isPublicationsRoute
+  ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
+  : ""
     }`}
   >
     Publications
