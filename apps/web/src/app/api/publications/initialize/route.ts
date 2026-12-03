@@ -50,11 +50,12 @@ export async function POST(request: NextRequest) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email,
-          amount,
-          currency: "NGN",
-          reference,
-          metadata: {
+  email,
+  amount,
+  currency: "NGN",
+  reference,
+  callback_url: new URL("/publications", request.url).toString(),
+  metadata: {
             publication: PUBLICATION_TITLE,
             quantity,
             unit_price: PRICE_NGN,
