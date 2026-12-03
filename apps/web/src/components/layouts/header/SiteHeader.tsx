@@ -209,11 +209,11 @@ export default function SiteHeader({
           )}
           <nav aria-label="Secondary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container" : ""}`}>
             <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
-              <li className="md:ml-[clamp(2rem,4vw,5rem)]">
+              <li>
   <Link
     href="/publications"
     aria-current={isPublicationsRoute ? "page" : undefined}
-    className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
+    className={`wide-screen-nav md:translate-x-[clamp(3rem,5vw,6rem)] ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
     isPublicationsRoute
   ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
   : ""
