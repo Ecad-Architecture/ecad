@@ -31,6 +31,7 @@ export default function SiteHeader({
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isCultureRoute = pathname === "/culture";
+  const isPublicationsRoute = pathname === "/publications";
   const isTeamRoute = pathname === "/team";
   const isContactRoute = pathname === "/contact";
   const isWorkIndex = pathname === "/work";
@@ -208,6 +209,19 @@ export default function SiteHeader({
           )}
           <nav aria-label="Secondary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container" : ""}`}>
             <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
+              <li>
+  <Link
+    href="/publications"
+    aria-current={isPublicationsRoute ? "page" : undefined}
+    className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
+      isPublicationsRoute
+        ? "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
+        : ""
+    }`}
+  >
+    Publications
+  </Link>
+</li>
               <li>
                 <Link
                   href="/team"
