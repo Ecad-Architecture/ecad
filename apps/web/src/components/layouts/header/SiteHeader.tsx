@@ -209,7 +209,7 @@ export default function SiteHeader({
           )}
           <nav aria-label="Secondary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container" : ""}`}>
             <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
-              <li>
+              <li className="md:ml-[clamp(2rem,4vw,5rem)]">
   <Link
     href="/publications"
     aria-current={isPublicationsRoute ? "page" : undefined}
