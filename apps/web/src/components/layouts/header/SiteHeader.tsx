@@ -213,7 +213,7 @@ export default function SiteHeader({
   <Link
     href="/publications"
     aria-current={isPublicationsRoute ? "page" : undefined}
-    className={`wide-screen-nav md:translate-x-[clamp(3rem,5vw,6rem)] ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
+    className={`wide-screen-nav md:translate-x-[clamp(5rem,7vw,8rem)] ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
     isPublicationsRoute
   ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
   : ""
