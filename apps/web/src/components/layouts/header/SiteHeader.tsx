@@ -150,8 +150,11 @@ export default function SiteHeader({
             />
           ) : (
             <>
-          <nav aria-label="Primary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container text-white" : ""}`}>
-            <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list" : ""}`}>
+          <nav
+  aria-label="Primary navigation"
+  className={`hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[calc(50%-5rem)] ${isHome ? "wide-screen-home-nav-container text-white" : ""}`}
+>
+           <ul className={`flex w-full list-none items-center justify-between ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
               <li>
                 <Link
                   href="/work"
@@ -207,8 +210,11 @@ export default function SiteHeader({
           ) : (
             <HomeBrandMark logo={logo} />
           )}
-          <nav aria-label="Secondary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container" : ""}`}>
-            <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
+         <nav
+  aria-label="Secondary navigation"
+  className={`hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[calc(50%-5rem)] ${isHome ? "wide-screen-home-nav-container" : ""}`}
+>
+           <ul className={`flex w-full list-none items-center justify-between ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
               <li>
   <Link
     href="/publications"
