@@ -210,51 +210,66 @@ export default function SiteHeader({
           ) : (
             <HomeBrandMark logo={logo} />
           )}
-         <nav
+<nav
   aria-label="Secondary navigation"
-  className={`hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[calc(50%-5rem)] ${isHome ? "wide-screen-home-nav-container" : ""}`}
+  className={`hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[calc(50%-5rem)] ${
+    isHome ? "wide-screen-home-nav-container" : ""
+  }`}
 >
-           <ul className={`flex w-full list-none items-center justify-between ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
-              <li>
-  <Link
-    href="/publications"
-    aria-current={isPublicationsRoute ? "page" : undefined}
-    className={`wide-screen-nav md:translate-x-[clamp(5rem,7vw,8rem)] ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
-    isPublicationsRoute
-  ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
-  : ""
+  <ul
+    className={`flex w-full list-none items-center justify-between ${
+      isHome ? "wide-screen-home-nav-list text-white" : ""
     }`}
   >
-    Publications
-  </Link>
-<li>
-  <Link
-    href="/team"
-    aria-current={isTeamRoute ? "page" : undefined}
-    className={`wide-screen-nav ${isHome ? "wide-screen-home-nav font-normal" : "font-medium"} relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
-      isTeamRoute
-        ? "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
-        : ""
-    }`}
-  >
-    Team
-  </Link>
-</li>
-              <li>
-                <Link
-                  href="/contact"
-                  aria-current={isContactRoute ? "page" : undefined}
-                  className={`wide-screen-nav ${isHome ? "wide-screen-home-nav text-right font-normal" : "text-center font-medium"} relative inline-block w-20 py-2 text-[13px] transition-opacity hover:opacity-70 ${
-                    isContactRoute
-                      ? "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
-                      : ""
-                  }`}
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </nav>
+    <li>
+      <Link
+        href="/publications"
+        aria-current={isPublicationsRoute ? "page" : undefined}
+        className={`wide-screen-nav relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
+          isHome ? "wide-screen-home-nav font-normal" : "font-medium"
+        } ${
+          isPublicationsRoute
+            ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
+            : ""
+        }`}
+      >
+        Publications
+      </Link>
+    </li>
+
+    <li>
+      <Link
+        href="/team"
+        aria-current={isTeamRoute ? "page" : undefined}
+        className={`wide-screen-nav relative inline-block w-20 py-2 text-center text-[13px] transition-opacity hover:opacity-70 ${
+          isHome ? "wide-screen-home-nav font-normal" : "font-medium"
+        } ${
+          isTeamRoute
+            ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
+            : ""
+        }`}
+      >
+        Team
+      </Link>
+    </li>
+
+    <li>
+      <Link
+        href="/contact"
+        aria-current={isContactRoute ? "page" : undefined}
+        className={`wide-screen-nav relative inline-block w-20 py-2 text-right text-[13px] transition-opacity hover:opacity-70 ${
+          isHome ? "wide-screen-home-nav font-normal" : "font-medium"
+        } ${
+          isContactRoute
+            ? "text-black after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow"
+            : ""
+        }`}
+      >
+        Contact
+      </Link>
+    </li>
+  </ul>
+</nav>
             </>
           )}
           <MobileNavigation
