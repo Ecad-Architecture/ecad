@@ -5,6 +5,7 @@ const workHeaderNavigation = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Culture", href: "/culture" },
+  { label: "Publications", href: "/publications" },
   { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ] as const;
