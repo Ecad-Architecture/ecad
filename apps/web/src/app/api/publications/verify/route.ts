@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       Number.isSafeInteger(quantity) &&
       quantity >= 1 &&
       Number.isSafeInteger(unitPrice) &&
-      unitPrice === 120000 &&
+      unitPrice === 150000 &&
       transaction.amount === expectedAmount;
 
     if (!validPayment) {
