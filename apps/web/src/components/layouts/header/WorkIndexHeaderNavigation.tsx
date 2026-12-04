@@ -34,7 +34,7 @@ export default function WorkIndexHeaderNavigation({
       <Link
         href="/"
         aria-label="ECAD Design Architects home"
-        className="wide-screen-wordmark rounded-sm text-[11px] font-semibold leading-none tracking-[-0.035em] text-[#1A7B34] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A7B34] lg:text-[13px]"
+        className="wide-screen-wordmark rounded-sm text-[11px] font-semibold leading-none tracking-[-0.035em] text-[#1A7B34] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A7B34]"
       >
         ECAD DESIGN ARCHITECTS
       </Link>
