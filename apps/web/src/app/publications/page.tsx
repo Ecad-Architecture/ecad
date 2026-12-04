@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const PRICE = 150000;
+const PRICE = 120000;
 const TITLE = "Thirty Years of Impact";
 
 export default function PublicationsPage() {
