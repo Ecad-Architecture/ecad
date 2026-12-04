@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const PRICE = 120000;
+const PRICE = 150000;
 const TITLE = "Thirty Years of Impact";
 
 export default function PublicationsPage() {
@@ -239,7 +239,7 @@ export default function PublicationsPage() {
             Inquire to Purchase ↗
           </a>
           <p className="note">
-            ₦120,000 per copy. Orders are processed securely through ECAD's approved Paystack checkout.
+            ₦150,000 per copy. Orders are processed securely through ECAD's approved Paystack checkout.
           </p>
 
           <div className="meta">
