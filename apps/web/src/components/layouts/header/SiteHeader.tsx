@@ -37,7 +37,7 @@ export default function SiteHeader({
   const isWorkIndex = pathname === "/work";
   const isWorkDetail = pathname.startsWith("/work/");
   const isWorkRoute = isWorkIndex || isWorkDetail;
-  const usesDarkTextNavigation = isCultureRoute || isTeamRoute;
+  const usesDarkTextNavigation = isCultureRoute || isTeamRoute || isPublicationsRoute;
   const usesImageBackdrop = isHome || isWorkRoute || isContactRoute;
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -143,7 +143,9 @@ export default function SiteHeader({
                     ? "/team"
                     : isCultureRoute
                       ? "/culture"
-                      : "/work"
+                      : isPublicationsRoute
+                        ? "/publications"
+                        : "/work"
               }
               iconSrc="/header-logo-icon-green.svg"
               tone={usesDarkTextNavigation ? "dark" : "light"}
