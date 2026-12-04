@@ -205,7 +205,7 @@ export default function SiteHeader({
               />
             </Link>
           ) : (
-            <HomeBrandMark logo={logo} />
+            <HomeBrandMark logo={isPublicationsRoute ? "/ecad-full-logo-dark.svg" : logo} />
           )}
           <nav aria-label="Secondary navigation" className={`hidden md:block ${isHome ? "wide-screen-home-nav-container" : ""}`}>
             <ul className={`flex list-none items-center gap-[clamp(3rem,12vw,12rem)] ${isHome ? "wide-screen-home-nav-list text-white" : ""}`}>
