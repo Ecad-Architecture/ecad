@@ -147,7 +147,7 @@ export default function SiteHeader({
                         ? "/publications"
                         : "/work"
               }
-              iconSrc="/header-logo-icon-green.svg"
+              iconSrc="/ecad-header-mark.svg"
               tone={usesDarkTextNavigation ? "dark" : "light"}
             />
           ) : (
