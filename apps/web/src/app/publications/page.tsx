@@ -113,6 +113,7 @@ export default function PublicationsPage() {
   }
 
   return (
+    <>
     <main className="publication-page">
       <div className="breadcrumb">
         <a href="/">ECAD Architects</a> / Publications /
@@ -252,6 +253,10 @@ export default function PublicationsPage() {
           <div className="meta">
             <strong>Period</strong>
             <span>1995–2025</span>
+          </div>
+          <div className="details-description">
+            A considered record of the practice: its projects, collaborators, milestones and
+            the architectural work that has shaped its journey across three decades.
           </div>
         </aside>
       </section>
@@ -401,9 +406,9 @@ export default function PublicationsPage() {
 
         .product {
           display: grid;
-          grid-template-columns: 1.08fr .92fr;
-          gap: 4%;
-          padding: 12px 4.5% 75px;
+          grid-template-columns: minmax(0, 1.08fr) minmax(350px, .92fr);
+          gap: 3.2vw;
+          padding: 14px 4.5vw 66px;
           align-items: start;
         }
 
@@ -446,7 +451,7 @@ export default function PublicationsPage() {
         .gallery button:hover img { transform: scale(1.04); }
 
         .details {
-          padding: 5px 10px;
+          padding: 0 1vw 0 0;
         }
 
         .eyebrow {
@@ -458,8 +463,8 @@ export default function PublicationsPage() {
         }
 
         h1 {
-          font-size: clamp(36px, 4vw, 55px);
-          line-height: 1.05;
+          font-size: clamp(34px, 3.2vw, 54px);
+          line-height: 1.06;
           font-weight: 500;
           letter-spacing: -.05em;
           margin: 0 0 20px;
@@ -467,8 +472,8 @@ export default function PublicationsPage() {
 
         .tagline {
           font-size: 12px;
-          line-height: 1.8;
-          letter-spacing: .13em;
+          line-height: 1.7;
+          letter-spacing: .14em;
           font-weight: 700;
         }
 
@@ -477,22 +482,24 @@ export default function PublicationsPage() {
         }
 
         .sub {
-          color: #666;
-          font-size: 14px;
-          margin-top: 25px;
+          color: #626262;
+          font-size: 15px;
+          line-height: 1.7;
+          margin: 0 0 25px;
         }
 
         .description {
-          font-size: 14px;
-          color: #666;
-          line-height: 1.9;
-          margin: 20px 0;
+          font-size: 15px;
+          color: #626262;
+          line-height: 1.7;
+          max-width: 520px;
+          margin: 0 0 25px;
         }
 
         .price {
-          font-size: 25px;
+          font-size: 24px;
           font-weight: 600;
-          margin: 28px 0 20px;
+          margin: 0 0 20px;
         }
 
         .price span {
@@ -569,29 +576,52 @@ export default function PublicationsPage() {
 
         .meta {
           border-top: 1px solid #ddd;
-          padding: 17px 0;
+          padding: 18px 0;
           display: grid;
           grid-template-columns: 125px 1fr;
+          gap: 16px;
           font-size: 13px;
+          line-height: 1.6;
         }
+
+        .details-description {
+          border-top: 1px solid #ddd;
+          padding-top: 22px;
+          color: #555;
+          font-size: 14px;
+          line-height: 1.85;
+        }
+
+        .publication-footer {
+          display: flex;
+          justify-content: space-between;
+          gap: 20px;
+          padding: 24px 4.5vw;
+          color: #777;
+          font-size: 10px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+        }
+
+        .publication-footer a:hover { color: #1a7b34; }
 
         .intro {
           background: #f7f7f5;
-          padding: 75px 8%;
+          padding: 76px 8vw;
         }
 
-        .intro h2, .inside h2 {
+        .intro h2 {
           font-size: clamp(30px, 4vw, 48px);
           font-weight: 500;
           letter-spacing: -.04em;
-          margin: 12px 0 20px;
+          margin: 12px 0 22px;
         }
 
         .intro p:last-child {
           max-width: 760px;
-          color: #666;
+          color: #555;
           font-size: 15px;
-          line-height: 1.9;
+          line-height: 1.85;
         }
 
         .spreads {
@@ -778,6 +808,11 @@ export default function PublicationsPage() {
             padding: 0;
           }
 
+          .publication-footer {
+            flex-direction: column;
+            padding: 22px 5vw;
+          }
+
           .intro { padding: 55px 7%; }
           .spreads { padding: 55px 5%; }
 
@@ -788,5 +823,11 @@ export default function PublicationsPage() {
         }
       `}</style>
     </main>
+    <footer className="publication-footer">
+      <span>© ECAD DESIGN ARCHITECTS</span>
+      <a href="https://www.ecadarchitects.com/">Visit ECAD Architects ↗</a>
+      <span>People · Places · Practice</span>
+    </footer>
+    </>
   );
 }
