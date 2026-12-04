@@ -387,9 +387,9 @@ export default function PublicationsPage() {
 
       <style jsx>{`
         .publication-page {
-          color: #232323;
+          color: #1d2921;
           background: #fff;
-          font-family: inherit;
+          font-family: var(--font-sohne), Arial, Helvetica, sans-serif;
         }
 
         .breadcrumb {
@@ -401,7 +401,7 @@ export default function PublicationsPage() {
         }
 
         .breadcrumb a:hover {
-          color: #1a7b34;
+          color: #14843b;
         }
 
         .product {
@@ -463,10 +463,10 @@ export default function PublicationsPage() {
         }
 
         h1 {
-          font-size: clamp(34px, 3.2vw, 54px);
-          line-height: 1.06;
+          font-size: clamp(30px, 2.35vw, 38px);
+          line-height: 1.12;
           font-weight: 500;
-          letter-spacing: -.05em;
+          letter-spacing: -.02em;
           margin: 0 0 20px;
         }
 
@@ -489,7 +489,7 @@ export default function PublicationsPage() {
         }
 
         .description {
-          font-size: 15px;
+          font-size: 14px;
           color: #626262;
           line-height: 1.7;
           max-width: 520px;
@@ -497,7 +497,7 @@ export default function PublicationsPage() {
         }
 
         .price {
-          font-size: 24px;
+          font-size: 21px;
           font-weight: 600;
           margin: 0 0 20px;
         }
@@ -631,9 +631,9 @@ export default function PublicationsPage() {
 
         .spreadhead { margin-bottom: 25px; }
         .spreads h2 {
-          font-size: 36px;
+          font-size: 30px;
           font-weight: 500;
-          letter-spacing: -.04em;
+          letter-spacing: -.02em;
           margin: 0 0 5px;
         }
         .spread-subtitle { color: #666; font-size: 12px; margin: 0; }
@@ -651,7 +651,7 @@ export default function PublicationsPage() {
         }
 
         .bottom h2 {
-          font-size: 32px;
+          font-size: 27px;
           font-weight: 500;
           margin: 0 0 10px;
         }
@@ -696,7 +696,7 @@ export default function PublicationsPage() {
         }
 
         .cart-header h2 {
-          font-size: 26px;
+          font-size: 23px;
           font-weight: 500;
         }
 
