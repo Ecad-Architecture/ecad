@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const PUBLICATION_TITLE = "Thirty Years of Impact";
-const PRICE_NGN = 120000;
+const PRICE_NGN = 150000;
 
 export async function POST(request: NextRequest) {
   try {
