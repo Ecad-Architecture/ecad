@@ -137,21 +137,11 @@ export default function PublicationsPage() {
       <section className="product">
         <div className="visual">
           <div className="book-stage">
-            <div className="book">
-              <div className="book-top">ECAD ARCHITECTS</div>
-              <div className="book-title">
-                THIRTY
-                <br />
-                YEARS
-                <br />
-                OF IMPACT
-              </div>
-              <div className="book-rule" />
-              <div className="book-years">1995 — 2025</div>
-              <div className="book-bottom">
-                THREE DECADES OF DEFINING SKYLINES
-              </div>
-            </div>
+            <img
+              className="book-cover"
+              src="/Front%20cover.png"
+              alt="ECAD Architects — Thirty Years of Impact, 1995–2025 book cover"
+            />
           </div>
           <p className="image-caption">
             ECAD Architects · Commemorative Edition · 1995–2025
@@ -255,9 +245,58 @@ export default function PublicationsPage() {
       </section>
 
       <section className="inside">
-        <p className="eyebrow">A LOOK INSIDE</p>
-        <h2>Life &amp; Place</h2>
-        <p>Culture, Community, Hospitality and Living</p>
+        <div className="inside-heading">
+          <div>
+            <p className="eyebrow">A LOOK INSIDE</p>
+            <h2>People. Places. Practice.</h2>
+            <p className="inside-intro">
+              A selection of pages from the commemorative volume.
+            </p>
+          </div>
+        </div>
+
+        <div className="spread-grid">
+          <figure className="spread spread-wide">
+            <img
+              src="/Foreword%20spread.png"
+              alt="Open publication showing the foreword and architectural photography"
+              loading="lazy"
+            />
+            <figcaption>Foreword · A practice takes root</figcaption>
+          </figure>
+          <figure className="spread">
+            <img
+              src="/Life%20%26%20Place%20spread.png"
+              alt="Life and Place section opener with a Lagos aerial photograph"
+              loading="lazy"
+            />
+            <figcaption>Life &amp; Place · Culture, community, hospitality and living</figcaption>
+          </figure>
+          <figure className="spread">
+            <img
+              src="/Koko%20Beach%20spread.png"
+              alt="Koko Beach and Resorts project spread"
+              loading="lazy"
+            />
+            <figcaption>Koko Beach &amp; Resorts</figcaption>
+          </figure>
+          <figure className="spread">
+            <img
+              src="/Fifth%20Chukker%20spread.png"
+              alt="The Fifth Chukker Access Bank UNICEF School project spread"
+              loading="lazy"
+            />
+            <figcaption>The Fifth Chukker Access Bank UNICEF School</figcaption>
+          </figure>
+          <figure className="spread spread-back">
+            <img
+              src="/Back%20cover.png"
+              alt="Back cover of ECAD Architects — Thirty Years of Impact"
+              loading="lazy"
+            />
+            <figcaption>Publication details · Back cover</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="bottom">
@@ -297,7 +336,11 @@ export default function PublicationsPage() {
             </div>
 
             <div className="cart-item">
-              <div className="mini-book">ECAD<br />1995–2025</div>
+              <img
+                className="mini-book"
+                src="/Front%20cover.png"
+                alt=""
+              />
               <div>
                 <strong>{TITLE}</strong>
                 <p>{money(PRICE)} × {quantity}</p>
@@ -387,41 +430,12 @@ export default function PublicationsPage() {
           padding: 40px;
         }
 
-        .book {
-          width: 340px;
-          height: 465px;
-          padding: 30px;
-          background: #202b25;
-          color: white;
-          box-shadow: 16px 18px 30px #0004;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          border-left: 9px solid #152019;
-        }
-
-        .book-top, .book-bottom {
-          font-size: 10px;
-          letter-spacing: .18em;
-        }
-
-        .book-title {
-          font-size: 40px;
-          line-height: 1.05;
-          font-weight: 600;
-          letter-spacing: -.06em;
-        }
-
-        .book-rule {
-          height: 3px;
-          width: 65px;
-          background: #fff684;
-        }
-
-        .book-years {
-          font-size: 17px;
-          letter-spacing: .12em;
-          color: #fff684;
+        .book-cover {
+          display: block;
+          width: min(100%, 620px);
+          max-height: 620px;
+          object-fit: contain;
+          filter: drop-shadow(18px 22px 24px #0002);
         }
 
         .image-caption {
@@ -570,13 +584,60 @@ export default function PublicationsPage() {
         }
 
         .inside {
-          padding: 75px 8%;
-          min-height: 240px;
+          padding: 80px 6%;
+          background: #f7f7f5;
         }
 
-        .inside > p:last-child {
+        .inside-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: end;
+          margin-bottom: 35px;
+        }
+
+        .inside h2 {
+          margin-bottom: 10px;
+        }
+
+        .inside-intro {
           color: #666;
           font-size: 14px;
+          line-height: 1.7;
+        }
+
+        .spread-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+          align-items: start;
+        }
+
+        .spread {
+          margin: 0;
+          min-width: 0;
+        }
+
+        .spread-wide {
+          grid-column: 1 / -1;
+        }
+
+        .spread img {
+          display: block;
+          width: 100%;
+          height: auto;
+          background: #e9e9e7;
+        }
+
+        .spread figcaption {
+          color: #666;
+          font-size: 11px;
+          line-height: 1.6;
+          padding-top: 10px;
+          letter-spacing: .03em;
+        }
+
+        .spread-back {
+          max-width: 720px;
         }
 
         .bottom {
@@ -656,13 +717,9 @@ export default function PublicationsPage() {
         .mini-book {
           width: 85px;
           height: 110px;
+          object-fit: cover;
+          object-position: center;
           background: #202b25;
-          color: white;
-          display: grid;
-          place-content: center;
-          text-align: center;
-          font-size: 13px;
-          line-height: 1.8;
         }
 
         .cart-item p {
@@ -739,13 +796,9 @@ export default function PublicationsPage() {
             padding: 25px;
           }
 
-          .book {
-            width: 270px;
-            height: 380px;
-          }
-
-          .book-title {
-            font-size: 32px;
+          .book-cover {
+            width: min(100%, 480px);
+            max-height: 500px;
           }
 
           .details {
@@ -754,6 +807,15 @@ export default function PublicationsPage() {
 
           .intro, .inside {
             padding: 55px 7%;
+          }
+
+          .spread-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+          }
+
+          .spread-wide {
+            grid-column: auto;
           }
 
           .bottom {
