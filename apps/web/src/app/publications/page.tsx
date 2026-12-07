@@ -486,8 +486,8 @@ export default function PublicationsPage() {
 
             <div className="delivery-quote">
               <div>
-                <strong>DHL Express delivery</strong>
-                <p>Delivery is not included in this payment. ECAD will obtain a DHL quotation for your address and send you a separate delivery payment request before dispatch.</p>
+                <strong>Courier delivery</strong>
+                <p>The delivery fee will be confirmed with the courier and charged to the buyer before dispatch.</p>
               </div>
               <strong>Paid separately</strong>
             </div>
