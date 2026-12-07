@@ -7,87 +7,98 @@ import type { WorkProject } from "@/components/work/types";
 import styles from "./SomInspiredHome.module.css";
 
 export default function SomInspiredHome({ projects }: { projects: readonly WorkProject[] }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const featured = projects[0];
-  const secondary = projects.slice(1, 5);
+  const slides = projects.slice(0, Math.max(1, Math.min(projects.length, 5)));
+  const featured = slides[active] ?? projects[0];
+  const stories = projects.slice(1, 5);
 
   useEffect(() => {
-    document.body.dataset.ecadPrototype = "true";
-    const update = () => setScrolled(window.scrollY > 32);
+    const update = () => setScrolled(window.scrollY > 24);
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => {
-      delete document.body.dataset.ecadPrototype;
-      window.removeEventListener("scroll", update);
-    };
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-  const nav = [
-    { label: "Work", href: "/work" },
-    { label: "Ideas", href: "/publications" },
-    { label: "People", href: "/team" },
-    { label: "Culture", href: "/culture" },
-    { label: "Contact", href: "/contact" },
+  useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6500);
+    return () => window.clearInterval(timer);
+  }, [paused, slides.length]);
+
+  const menus = [
+    { label: "Projects", links: [{ label: "All Projects", href: "/work" }, { label: "Residential", href: "/work" }, { label: "Commercial", href: "/work" }, { label: "Hospitality", href: "/work" }] },
+    { label: "Ideas", links: [{ label: "Publications", href: "/publications" }, { label: "Culture", href: "/culture" }] },
+    { label: "About", links: [{ label: "Our Practice", href: "/culture" }, { label: "Our People", href: "/team" }] },
   ];
 
   return (
     <main className={styles.site} data-ecad-prototype>
       <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
         <Link href="/" className={styles.brand} aria-label="ECAD Architects home">
-          <Image src="/ecad-full-logo-home.svg" alt="ECAD Architects" width={150} height={34} priority unoptimized />
+          <span className={styles.brandMark}>E</span><span>ECAD</span>
         </Link>
-        <button className={styles.menuButton} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">
-          <span>{menuOpen ? "Close" : "Menu"}</span><i />
-        </button>
-        <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`} aria-label="Main navigation">
-          {nav.map((item) => <Link key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
+        <nav className={styles.nav} aria-label="Main navigation">
+          {menus.map((menu) => (
+            <div className={styles.navGroup} key={menu.label} onMouseEnter={() => setMenuOpen(menu.label)} onMouseLeave={() => setMenuOpen(null)}>
+              <button onClick={() => setMenuOpen(menuOpen === menu.label ? null : menu.label)} aria-expanded={menuOpen === menu.label}>{menu.label}<span className={styles.chevron}>⌄</span></button>
+              {menuOpen === menu.label && <div className={styles.dropdown}>{menu.links.map((link) => <Link key={link.label} href={link.href} onClick={() => setMenuOpen(null)}>{link.label}</Link>)}</div>}
+            </div>
+          ))}
+          <Link href="/team">People</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
+        <div className={styles.headerRight}><span>Lagos · NG</span><Link href="/contact" aria-label="Contact ECAD">↗</Link></div>
+        <button className={styles.mobileMenu} onClick={() => setMenuOpen(menuOpen ? null : "mobile")}>{menuOpen ? "Close" : "Menu"}</button>
+        {menuOpen === "mobile" && <div className={styles.mobilePanel}>{[["Projects","/work"],["Ideas","/publications"],["People","/team"],["Culture","/culture"],["Contact","/contact"]].map(([label,href]) => <Link key={label} href={href} onClick={() => setMenuOpen(null)}>{label}</Link>)}</div>}
       </header>
 
       {featured ? (
         <section className={styles.hero}>
-          <Image src={featured.imageSrc} alt={featured.imageAlt} fill priority sizes="100vw" className={styles.heroImage} />
+          <Image key={featured.imageSrc} src={featured.imageSrc} alt={featured.imageAlt} fill priority sizes="100vw" className={styles.heroImage} />
           <div className={styles.heroShade} />
           <div className={styles.heroContent}>
-            <p className={styles.kicker}>ECAD DESIGN ARCHITECTS · LAGOS, NIGERIA</p>
-            <h1>Architecture shaped by context, purpose and people.</h1>
-            <Link href={`/work/${featured.slug}`} className={styles.heroLink}>Explore featured project <span>↗</span></Link>
+            <p className={styles.heroType}>Featured project <span>·</span> {featured.category}</p>
+            <h1>{featured.title}</h1>
+            <p className={styles.heroLocation}>{featured.location}{featured.year ? ` · ${featured.year}` : ""}</p>
+            <Link href={`/work/${featured.slug}`} className={styles.heroLink}>Discover the project <span>↗</span></Link>
           </div>
-          <div className={styles.heroFoot}><span>01 / FEATURED WORK</span><span>{featured.title} · {featured.location}</span></div>
+          <div className={styles.heroControls}>
+            <div className={styles.dots}>{slides.map((slide, index) => <button key={slide.slug} aria-label={`Show project ${index + 1}: ${slide.title}`} aria-current={index === active} className={index === active ? styles.dotActive : ""} onClick={() => setActive(index)} />)}</div>
+            <button className={styles.pause} onClick={() => setPaused(!paused)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "▶" : "Ⅱ"}</button>
+          </div>
+          <div className={styles.heroIndex}><span>ECAD DESIGN ARCHITECTS</span><span>{String(active + 1).padStart(2,"0")} / {String(slides.length).padStart(2,"0")}</span></div>
         </section>
-      ) : (
-        <section className={styles.heroFallback}><p>ECAD DESIGN ARCHITECTS</p><h1>Architecture shaped by context, purpose and people.</h1></section>
-      )}
+      ) : <section className={styles.heroFallback}><p>ECAD DESIGN ARCHITECTS</p><h1>Architecture shaped by context, purpose and people.</h1></section>}
 
-      <section className={styles.intro}>
-        <p className={styles.sectionLabel}>01 — THE PRACTICE</p>
-        <div><h2>Designing places that shape how we live.</h2><p>We bring together architecture, planning and design to create enduring environments rooted in their context and made for the people who use them.</p><Link href="/culture" className={styles.textLink}>Discover ECAD <span>↗</span></Link></div>
+      <section className={styles.purpose}>
+        <div className={styles.purposeNumber}>01 / OUR PURPOSE</div>
+        <div><h2>We are a collective of architects and designers working together to shape the built environment.</h2><Link href="/culture" className={styles.textLink}>Discover ECAD <span>↗</span></Link></div>
       </section>
 
-      <section className={styles.work} id="work">
-        <div className={styles.sectionHeading}><div><p className={styles.sectionLabel}>02 — SELECTED WORK</p><h2>Projects</h2></div><Link href="/work" className={styles.textLink}>View all projects <span>↗</span></Link></div>
-        <div className={styles.projectGrid}>
-          {secondary.map((project, index) => (
-            <Link href={`/work/${project.slug}`} className={`${styles.projectCard} ${index === 0 ? styles.projectWide : ""}`} key={project.slug}>
-              <div className={styles.projectImage}><Image src={project.imageSrc} alt={project.imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
-              <div className={styles.projectMeta}><div><h3>{project.title}</h3><p>{[project.category, project.location].filter(Boolean).join(" · ")}</p></div><span>↗</span></div>
-            </Link>
-          ))}
+      <section className={styles.news}>
+        <div className={styles.newsHeading}><p>02 / SELECTED WORK</p><h2>Projects</h2><Link href="/work">View all projects ↗</Link></div>
+        <div className={styles.newsGrid}>
+          {stories.map((project) => <Link href={`/work/${project.slug}`} className={styles.newsCard} key={project.slug}>
+            <div className={styles.newsImage}><Image src={project.imageSrc} alt={project.imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+            <div className={styles.newsMeta}><span>{project.category} {project.location ? `· ${project.location}` : ""}</span><span>↗</span></div><h3>{project.title}</h3>
+          </Link>)}
         </div>
       </section>
 
-      <section className={styles.ideas}>
-        <div><p className={styles.sectionLabel}>03 — IDEAS & PERSPECTIVES</p><h2>Beyond the built environment.</h2><p>Explore the thinking, stories and milestones that continue to shape our practice.</p></div>
-        <div className={styles.ideaLinks}><Link href="/publications"><span>01</span><strong>Publications</strong><b>↗</b></Link><Link href="/culture"><span>02</span><strong>Stories & Culture</strong><b>↗</b></Link><Link href="/work"><span>03</span><strong>Research through practice</strong><b>↗</b></Link></div>
+      <section className={styles.spotlight}>
+        <div className={styles.spotlightCopy}><p>03 / THE PRACTICE</p><h2>Thoughtful design. Lasting impact.</h2><p>From architecture and interiors to planning and development, our work is shaped by context, collaboration and a commitment to enduring value.</p><Link href="/culture">Explore our practice ↗</Link></div>
+        <div className={styles.spotlightImage}><Image src="/practice-architectural-design.jpg" alt="Architectural design at ECAD" fill sizes="55vw" /></div>
       </section>
 
       <section className={styles.people}>
-        <div className={styles.peopleCopy}><p className={styles.sectionLabel}>04 — PEOPLE & CULTURE</p><h2>Good work is made together.</h2><p>Our practice is built on collaboration, curiosity and the shared ambition to make a lasting contribution to the places around us.</p><Link href="/team" className={styles.lightLink}>Meet the team <span>↗</span></Link></div>
-        <div className={styles.peopleImage}><Image src="/practice-collaboration.jpg" alt="ECAD design team collaborating" fill sizes="(max-width: 760px) 100vw, 55vw" /></div>
+        <div className={styles.peopleTitle}><p>04 / PEOPLE & CULTURE</p><h2>Different perspectives. Shared ambition.</h2><Link href="/team">Meet our people ↗</Link></div>
+        <div className={styles.peopleImage}><Image src="/practice-collaboration.jpg" alt="Design team collaborating" fill sizes="50vw" /></div>
       </section>
 
-      <footer className={styles.footer}><div><p className={styles.sectionLabel}>ECAD DESIGN ARCHITECTS</p><h2>Let’s make something meaningful.</h2><Link href="/contact" className={styles.lightLink}>Start a conversation <span>↗</span></Link></div><div className={styles.footerBottom}><span>Lagos, Nigeria</span><span>Architecture · Planning · Design</span><span>© ECAD Architects</span></div></footer>
+      <footer className={styles.footer}><div className={styles.footerTop}><span>ECAD DESIGN ARCHITECTS</span><h2>Building a better future, together.</h2><Link href="/contact">Contact us ↗</Link></div><div className={styles.footerBottom}><span>Lagos, Nigeria</span><span>Architecture · Planning · Design</span><span>© ECAD Architects</span></div></footer>
     </main>
   );
 }
