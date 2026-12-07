@@ -69,11 +69,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const customer = metadata.customer ?? {};
+    const delivery = metadata.delivery ?? {};
+
     return NextResponse.json({
       success: true,
       message: "Payment verified successfully.",
       reference: transaction.reference,
       email: transaction.customer.email,
+      customer: {
+        fullName: customer.full_name ?? "",
+        phone: customer.phone ?? "",
+      },
+      delivery: {
+        country: delivery.country ?? "",
+        state: delivery.state ?? "",
+        city: delivery.city ?? "",
+        address: delivery.address ?? "",
+        notes: delivery.notes ?? "",
+        courierFeeStatus: delivery.courier_fee_status ?? "pending_quote",
+        courierFeePayer: delivery.courier_fee_payer ?? "buyer",
+      },
       quantity,
       amount: transaction.amount / 100,
       currency: transaction.currency,
