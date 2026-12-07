@@ -21,11 +21,35 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
 
-    const email = String(body.email ?? "").trim().toLowerCase();
+    const customer = body.customer ?? {};
+    const delivery = body.delivery ?? {};
+    const fullName = String(customer.fullName ?? "").trim();
+    const email = String(customer.email ?? "").trim().toLowerCase();
+    const phone = String(customer.phone ?? "").trim();
+    const country = String(delivery.country ?? "").trim();
+    const state = String(delivery.state ?? "").trim();
+    const city = String(delivery.city ?? "").trim();
+    const address = String(delivery.address ?? "").trim();
+    const notes = String(delivery.notes ?? "").trim();
     const quantity = Number(body.quantity);
 
     if (
+      !fullName ||
+      fullName.length > 120 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      email.length > 254 ||
+      !phone ||
+      phone.length < 7 ||
+      phone.length > 30 ||
+      !country ||
+      country.length > 80 ||
+      !state ||
+      state.length > 100 ||
+      !city ||
+      city.length > 100 ||
+      !address ||
+      address.length > 500 ||
+      notes.length > 500 ||
       !Number.isSafeInteger(quantity) ||
       quantity < 1 ||
       quantity > 100
@@ -50,15 +74,36 @@ export async function POST(request: NextRequest) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-  email,
-  amount,
-  currency: "NGN",
-  reference,
-  callback_url: new URL("/publications", request.url).toString(),
-  metadata: {
+          email,
+          amount,
+          currency: "NGN",
+          reference,
+          callback_url: new URL("/publications", request.url).toString(),
+          metadata: {
             publication: PUBLICATION_TITLE,
             quantity,
             unit_price: PRICE_NGN,
+            customer: {
+              full_name: fullName,
+              phone,
+            },
+            delivery: {
+              country,
+              state,
+              city,
+              address,
+              notes,
+              courier_fee_status: "pending_quote",
+              courier_fee_payer: "buyer",
+            },
+            custom_fields: [
+              { display_name: "Customer name", variable_name: "customer_name", value: fullName },
+              { display_name: "Phone number", variable_name: "phone_number", value: phone },
+              { display_name: "Delivery country", variable_name: "delivery_country", value: country },
+              { display_name: "Delivery state", variable_name: "delivery_state", value: state },
+              { display_name: "Delivery city", variable_name: "delivery_city", value: city },
+              { display_name: "Delivery address", variable_name: "delivery_address", value: address },
+            ],
           },
         }),
         cache: "no-store",
