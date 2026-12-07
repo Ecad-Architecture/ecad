@@ -24,8 +24,12 @@ export default function WorkIndexHeaderNavigation({
   const baseTextColor = tone === "dark" ? "text-[#1D2921]" : "text-white";
   const focusColor =
     tone === "dark" ? "focus-visible:outline-[#1D2921]" : "focus-visible:outline-white";
-  const activeLinkColor =
-    "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow";
+  const activeLinkColor = (href: (typeof workHeaderNavigation)[number]["href"]) =>
+    `text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px ${
+      href === "/publications" || tone === "light"
+        ? "after:bg-brand-yellow"
+        : "after:bg-[#14843b]"
+    }`;
 
   return (
     <div className="hidden w-full items-center justify-between md:flex">
@@ -49,7 +53,7 @@ export default function WorkIndexHeaderNavigation({
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
                     className={`wide-screen-nav relative inline-block px-3 py-1 text-center text-[13px] font-medium leading-none tracking-[-0.02em] transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${focusColor} ${
-                      isCurrent ? activeLinkColor : baseTextColor
+                      isCurrent ? activeLinkColor(item.href) : baseTextColor
                     }`}
                   >
                     {item.label}
