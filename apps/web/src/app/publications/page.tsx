@@ -10,6 +10,13 @@ export default function PublicationsPage() {
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState("/Front%20cover.png");
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("Nigeria");
+  const [state, setState] = useState("");
+  const [city, setCity] = useState("");
+  const [address, setAddress] = useState("");
+  const [deliveryNotes, setDeliveryNotes] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -75,8 +82,20 @@ export default function PublicationsPage() {
   }, []);
 
   async function checkout() {
+    if (!fullName.trim()) {
+      setMessage("Please enter your full name.");
+      return;
+    }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setMessage("Please enter a valid email address.");
+      return;
+    }
+    if (!phone.trim() || phone.trim().length < 7) {
+      setMessage("Please enter a valid phone number.");
+      return;
+    }
+    if (!country.trim() || !state.trim() || !city.trim() || !address.trim()) {
+      setMessage("Please complete your delivery address.");
       return;
     }
 
@@ -88,7 +107,18 @@ export default function PublicationsPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: email.trim(),
+          customer: {
+            fullName: fullName.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+          },
+          delivery: {
+            country: country.trim(),
+            state: state.trim(),
+            city: city.trim(),
+            address: address.trim(),
+            notes: deliveryNotes.trim(),
+          },
           quantity,
         }),
       });
@@ -350,16 +380,122 @@ export default function PublicationsPage() {
               <strong>{money(total)}</strong>
             </div>
 
-            <label htmlFor="customer-email">
-              Email address
-            </label>
-            <input
-              id="customer-email"
-              type="email"
-              placeholder="Enter your email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <div className="checkout-section">
+              <h3>Customer information</h3>
+              <label htmlFor="customer-name">Full name</label>
+              <input
+                id="customer-name"
+                type="text"
+                autoComplete="name"
+                placeholder="Enter your full name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                maxLength={120}
+                required
+              />
+
+              <label htmlFor="customer-email">Email address</label>
+              <input
+                id="customer-email"
+                type="email"
+                autoComplete="email"
+                placeholder="Enter your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                maxLength={254}
+                required
+              />
+
+              <label htmlFor="customer-phone">Phone number</label>
+              <input
+                id="customer-phone"
+                type="tel"
+                autoComplete="tel"
+                placeholder="e.g. 08012345678"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                maxLength={30}
+                required
+              />
+            </div>
+
+            <div className="checkout-section">
+              <h3>Delivery address</h3>
+              <label htmlFor="delivery-country">Country</label>
+              <input
+                id="delivery-country"
+                type="text"
+                autoComplete="country-name"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                maxLength={80}
+                required
+              />
+
+              <div className="address-grid">
+                <div>
+                  <label htmlFor="delivery-state">State</label>
+                  <input
+                    id="delivery-state"
+                    type="text"
+                    autoComplete="address-level1"
+                    placeholder="State"
+                    value={state}
+                    onChange={(e) => setState(e.target.value)}
+                    maxLength={100}
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="delivery-city">City</label>
+                  <input
+                    id="delivery-city"
+                    type="text"
+                    autoComplete="address-level2"
+                    placeholder="City"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    maxLength={100}
+                    required
+                  />
+                </div>
+              </div>
+
+              <label htmlFor="delivery-address">Street address / delivery location</label>
+              <textarea
+                id="delivery-address"
+                autoComplete="street-address"
+                placeholder="House number, street, estate or landmark"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                maxLength={500}
+                rows={3}
+                required
+              />
+
+              <label htmlFor="delivery-notes">Delivery instructions (optional)</label>
+              <textarea
+                id="delivery-notes"
+                placeholder="Any directions that will help the courier"
+                value={deliveryNotes}
+                onChange={(e) => setDeliveryNotes(e.target.value)}
+                maxLength={500}
+                rows={2}
+              />
+            </div>
+
+            <div className="delivery-quote">
+              <div>
+                <strong>Courier delivery</strong>
+                <p>The delivery fee will be confirmed with the courier and charged to the buyer before dispatch.</p>
+              </div>
+              <strong>Quoted separately</strong>
+            </div>
+
+            <div className="cart-total">
+              <span>Paystack payment today</span>
+              <strong>{money(total)}</strong>
+            </div>
 
             {message && (
               <p className="error-message" role="alert">
@@ -721,13 +857,27 @@ export default function PublicationsPage() {
           margin-bottom: 9px;
         }
 
-        .cart input {
+        .cart input, .cart textarea {
           width: 100%;
           padding: 14px;
           border: 1px solid #ccc;
+          border-radius: 0;
+          font: inherit;
           font-size: 14px;
-          margin-bottom: 20px;
+          margin-bottom: 16px;
+          background: #fff;
+          color: #232323;
         }
+
+        .cart textarea { resize: vertical; }
+        .checkout-section { padding: 18px 0 8px; border-bottom: 1px solid #e2e2e2; }
+        .checkout-section h3 { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+        .address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .delivery-quote { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 20px 0; border-bottom: 1px solid #ddd; font-size: 13px; }
+        .delivery-quote p { color: #777; line-height: 1.5; margin: 7px 0 0; max-width: 240px; }
+        .delivery-quote > strong { white-space: nowrap; font-size: 12px; }
+        .checkout-section label { display: block; font-size: 12px; margin-bottom: 7px; }
+        .checkout-section input, .checkout-section textarea { margin-bottom: 16px; }
 
         .checkout {
           width: 100%;
