@@ -1,5 +1,6 @@
 import {aboutPage} from './documents/about-page'
 import {privacyPage} from './documents/privacy-page'
+import {publicationOrder} from './documents/publication-order'
 import {project} from './documents/project'
 import {teamMember} from './documents/team-member'
 import {teamPage} from './documents/team-page'
@@ -21,6 +22,7 @@ export const schemaTypes = [
   callToAction,
   aboutPage,
   privacyPage,
+  publicationOrder,
   teamPage,
   teamMember,
   workPage,
