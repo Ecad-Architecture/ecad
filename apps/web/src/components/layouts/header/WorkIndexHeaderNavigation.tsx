@@ -25,16 +25,14 @@ export default function WorkIndexHeaderNavigation({
   const focusColor =
     tone === "dark" ? "focus-visible:outline-[#1D2921]" : "focus-visible:outline-white";
   const activeLinkColor =
-    `text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px ${
-      tone === "dark" ? "after:bg-[#14843b]" : "after:bg-brand-yellow"
-    }`;
+    "text-[#14843b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-brand-yellow";
 
   return (
     <div className="hidden w-full items-center justify-between md:flex">
       <Link
         href="/"
         aria-label="ECAD Design Architects home"
-        className="wide-screen-wordmark rounded-sm text-[11px] font-semibold leading-none tracking-[-0.035em] text-[#1A7B34] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A7B34]"
+        className="wide-screen-wordmark -ml-[10px] rounded-sm text-[11px] font-semibold leading-none tracking-[-0.035em] text-[#1A7B34] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A7B34]"
       >
         ECAD DESIGN ARCHITECTS
       </Link>
