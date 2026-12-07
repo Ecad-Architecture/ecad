@@ -33,3 +33,8 @@
 .lightLink{color:#fff;margin-top:14px}
 .footer{background:#121713;color:#fff;padding:100px clamp(26px,9vw,150px) 28px}.footer .sectionLabel{color:#d9df75}.footer h2{max-width:700px}.footerBottom{margin-top:110px;padding-top:20px;border-top:1px solid #4b524c;display:flex;justify-content:space-between;gap:18px;font-size:10px;color:#aeb5ae}
 @media(max-width:760px){.header{height:64px;padding:0 22px}.brand img{width:118px;height:auto}.menuButton{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font-size:12px}.menuButton i{width:18px;height:1px;background:currentColor;display:block}.nav{display:none;position:absolute;top:64px;left:0;right:0;background:#f7f7f4;color:#171a17;padding:25px 22px 32px;flex-direction:column;align-items:flex-start;gap:23px}.navOpen{display:flex}.hero{min-height:650px;height:90svh}.heroContent{left:25px;right:25px;bottom:120px}.heroContent h1{font-size:clamp(43px,12vw,64px)}.heroFoot{left:25px;right:25px;font-size:8px;gap:20px}.heroFoot span:last-child{text-align:right}.intro,.ideas{grid-template-columns:1fr;gap:28px;padding:85px 25px}.intro h2,.ideas h2{font-size:44px}.work{padding:30px 25px 85px}.sectionHeading{align-items:start;gap:20px;flex-direction:column}.projectGrid{grid-template-columns:1fr;gap:36px}.projectWide{grid-column:auto}.projectWide .projectImage,.projectImage{aspect-ratio:1.25}.people{grid-template-columns:1fr}.peopleCopy{padding:80px 25px}.peopleImage{min-height:340px}.footer{padding:80px 25px 25px}.footerBottom{margin-top:80px;flex-direction:column;gap:10px}}
+
+:global(body[data-ecad-prototype="true"] #ecad-app-shell > header),
+:global(body[data-ecad-prototype="true"] #footer-reveal) {
+  display: none !important;
+}
