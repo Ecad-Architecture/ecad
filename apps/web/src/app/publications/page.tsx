@@ -239,7 +239,7 @@ export default function PublicationsPage() {
             Inquire to Purchase ↗
           </a>
           <p className="note">
-            ₦150,000 per copy. Orders are processed securely through ECAD's approved Paystack checkout.
+            {money(PRICE)} per copy. Orders are processed securely through ECAD's approved Paystack checkout.
           </p>
 
           <div className="meta">
