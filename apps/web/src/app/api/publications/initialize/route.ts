@@ -93,8 +93,10 @@ export async function POST(request: NextRequest) {
               city,
               address,
               notes,
+              courier: "DHL Express",
               courier_fee_status: "pending_quote",
               courier_fee_payer: "buyer",
+              courier_payment_status: "unpaid",
             },
             custom_fields: [
               { display_name: "Customer name", variable_name: "customer_name", value: fullName },
