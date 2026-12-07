@@ -60,9 +60,9 @@ export default function PublicationsPage() {
 
         setPaymentResult("success");
         setMessage(
-          `Payment confirmed. ${data.quantity} ${
+          `Your publication payment is confirmed for ${data.quantity} ${
             data.quantity === 1 ? "copy" : "copies"
-          } ordered. Reference: ${data.reference}`
+          }. ECAD will contact you separately with your DHL delivery quotation and payment instructions. Order reference: ${data.reference}`
         );
 
         window.history.replaceState(
@@ -267,7 +267,7 @@ export default function PublicationsPage() {
             Inquire to Purchase ↗
           </a>
           <p className="note">
-            ₦150,000 per copy. Orders are processed securely through ECAD's approved Paystack checkout.
+            ₦150,000 per copy. DHL delivery is quoted and paid separately by the buyer after the publication order is confirmed.
           </p>
 
           <div className="meta">
@@ -486,14 +486,14 @@ export default function PublicationsPage() {
 
             <div className="delivery-quote">
               <div>
-                <strong>Courier delivery</strong>
-                <p>The delivery fee will be confirmed with the courier and charged to the buyer before dispatch.</p>
+                <strong>DHL Express delivery</strong>
+                <p>Delivery is not included in this payment. ECAD will obtain a DHL quotation for your address and send you a separate delivery payment request before dispatch.</p>
               </div>
-              <strong>Quoted separately</strong>
+              <strong>Paid separately</strong>
             </div>
 
             <div className="cart-total">
-              <span>Paystack payment today</span>
+              <span>Publication payment today</span>
               <strong>{money(total)}</strong>
             </div>
 
