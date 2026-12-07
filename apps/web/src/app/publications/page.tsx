@@ -252,10 +252,11 @@ export default function PublicationsPage() {
           <div className="meta">
             <strong>Period</strong>
             <span>1995–2025</span>
-        <div className="details-description">
-  A considered record of the practice: its projects, collaborators, milestones and
-  the architectural work that has shaped its journey across three decades.
-</div>
+          </div>
+          <div className="details-description">
+            A considered record of the practice: its projects, collaborators, milestones and
+            the architectural work that has shaped its journey across three decades.
+          </div>
         </aside>
       </section>
 
