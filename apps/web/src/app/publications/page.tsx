@@ -185,10 +185,9 @@ export default function PublicationsPage() {
           </p>
 
           <p className="description">
-            A commemorative  publication celebrating three decades
-            of people, places and practice documenting the
-            work, ideas and enduring contribution of ECAD
-            Architects.
+            A commemorative volume celebrating three decades of people, places and practice
+            <br />
+            documenting the work, ideas and enduring contribution of ECAD Architects.
           </p>
 
           <div className="price">
